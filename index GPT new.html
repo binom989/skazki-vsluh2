@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,9 +28,23 @@
           <span class="brand-subtitle">Маленькие истории для больших чудес</span>
         </span>
       </a>
-      <div class="header-note">
-        <span aria-hidden="true">🌙</span>
-        <span>Время для волшебства</span>
+      <div class="header-actions">
+        <button class="call-grandpa-button" id="callGrandpaButton" type="button"
+                aria-label="Позвоните деду">
+          <span aria-hidden="true">📞</span>
+          <span>Позвоните деду</span>
+        </button>
+        <div class="header-note">
+          <span aria-hidden="true">🌙</span>
+          <span>Время для волшебства</span>
+        </div>
+        <!-- Переключатель светлой и тёмной темы -->
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-label="Включить тёмную тему" aria-pressed="false"
+                title="Включить тёмную тему">
+          <span class="theme-toggle-icon" id="themeToggleIcon" aria-hidden="true">🌙</span>
+          <span class="theme-toggle-label" id="themeToggleLabel">Тёмная тема</span>
+        </button>
       </div>
     </div>
   </header>
@@ -42,14 +56,8 @@
         <span class="eyebrow">✨ Добро пожаловать в мир историй</span>
         <h1 id="hero-title">Устраивайтесь поудобнее.<br><span>Сказка уже начинается!</span></h1>
         <p>Выбирайте любимую историю, закрывайте глазки и отправляйтесь навстречу чудесам.</p>
+        <p>Сайт "skazki-vsluh" создан с помощью ИИ chatGPT free агент и VS CODE.</p>        
         <a class="hero-link" href="#catalog">Выбрать сказку <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-illustration" aria-hidden="true">
-        <div class="hero-moon">☾</div>
-        <div class="hero-book">📚</div>
-        <span class="hero-star star-a">✦</span>
-        <span class="hero-star star-b">✧</span>
-        <span class="hero-star star-c">✦</span>
       </div>
     </section>
 

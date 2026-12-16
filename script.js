@@ -63,70 +63,70 @@ const tales = [
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
   },
   {
-    id: 8,
+    id: 9,
     title: "Месяц и зайчиик",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/Месяц и зайчик.png",
     audioUrl: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
   }, 
   {
-    id: 9,
+    id: 10,
     title: "Весёлый старичок",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/веселый-старичок.png",
     audioUrl: "/audio/Весёлый старичок.mp3"
   },
   {
-    id: 10,
+    id: 11,
     title: "Принцесса на горошине",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/Принцесса на горошине.png",
     audioUrl: "/audio/princzessa-na-goroshine.mp3"
   },
   {
-    id: 11,
+    id: 12,
     title: "Стойкий оловянный солдатик",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/Стойкий оловянный солдатик.png",
     audioUrl: "/audio/stojkij-olovyannyj-soldatik.mp3"
   },
   {
-    id: 12,
+    id: 13,
     title: "По щучьему велению",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/по щучему велению.png",
     audioUrl: "/audio/po-shhuchemu-veleniyu.mp3"
   },
   {
-    id: 13,
+    id: 14,
     title: "Скрюченая песня",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/skryuchennaya-pesnya.png",
     audioUrl: "/audio/skryuchennaya-pesnya.mp3"
   },
   {
-    id: 14,
+    id: 15,
     title: "Овощи",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/Овощи.png",
     audioUrl: "/audio/ovoshhi.mp3"
   },
   {
-    id: 15,
+    id: 16,
     title: "Золушка",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/золушка.png",
     audioUrl: "/audio/золушка.mp3"
   },
   {
-    id: 16,
+    id: 17,
     title: "Кот петух и лиса",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/кот петух и лиса.png",
     audioUrl: "/audio/кот петух и лиса.mp3"
   },
   {
-    id: 16,
+    id: 18,
     title: "Лиса",
     duration: "Читает Бабушка Лена",
     coverUrl: "/ris/лиса.png",
@@ -468,7 +468,74 @@ playerClose.addEventListener("click", () => {
   isPlayerClosed = true;
 });
 
+
+/* =========================================================
+   10. Светлая и тёмная тема
+   Выбор сохраняется в localStorage и восстанавливается
+   при следующем открытии сайта. Если хранилище недоступно
+   (например, в отдельных режимах браузера), сайт продолжит работать.
+   ========================================================= */
+const themeToggle = document.getElementById("themeToggle");
+const themeToggleIcon = document.getElementById("themeToggleIcon");
+const themeToggleLabel = document.getElementById("themeToggleLabel");
+const THEME_STORAGE_KEY = "fairyTalesTheme";
+
+/** Применяет тему и обновляет подпись и доступное имя кнопки. */
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggleIcon.textContent = isDark ? "☀️" : "🌙";
+  themeToggleLabel.textContent = isDark ? "Светлая тема" : "Тёмная тема";
+  themeToggle.setAttribute(
+    "aria-label",
+    isDark ? "Включить светлую тему" : "Включить тёмную тему"
+  );
+  themeToggle.setAttribute("title", isDark ? "Включить светлую тему" : "Включить тёмную тему");
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+/** Загружает сохранённую тему; по умолчанию включена светлая. */
+function initializeTheme() {
+  let savedTheme = "light";
+
+  try {
+    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (storedTheme === "light" || storedTheme === "dark") {
+      savedTheme = storedTheme;
+    }
+  } catch (error) {
+    // Недоступность localStorage не должна мешать работе каталога.
+    console.warn("Не удалось прочитать сохранённую тему:", error);
+  }
+
+  applyTheme(savedTheme);
+}
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  } catch (error) {
+    // Тема переключится и без сохранения, но не запомнится после перезагрузки.
+    console.warn("Не удалось сохранить тему:", error);
+  }
+});
+
+initializeTheme();
+
 /* =========================================================
    9. Инициализация каталога
    ========================================================= */
 renderTales();
+
+
+// Временная заглушка кнопки связи с дедушкой. Позже здесь можно подключить звонок.
+const callGrandpaButton = document.getElementById("callGrandpaButton");
+if (callGrandpaButton) {
+  callGrandpaButton.addEventListener("click", () => {
+    alert("Совсем скоро здесь можно будет позвонить дедушке! 💛");
+  });
+}

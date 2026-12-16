@@ -159,18 +159,25 @@ main {
   justify-content: space-between;
   overflow: hidden;
   border-radius: 32px;
-  background: linear-gradient(115deg, #f0edff 0%, #f7f1ff 54%, #fff0dc 100%);
+  background-image:
+    linear-gradient(90deg, rgba(8, 29, 52, 0.04) 0%, rgba(8, 29, 52, 0.12) 37%, rgba(8, 25, 48, 0.78) 56%, rgba(8, 25, 48, 0.86) 100%),
+    url("/ris/girl-reading.webp");
+  background-size: cover;
+  background-position: center 48%;
+  color: #fff;
 }
 
 .hero-text {
   position: relative;
   z-index: 1;
-  max-width: 650px;
+  max-width: 570px;
+  margin-left: auto;
+  color: #fff;
 }
 
 .eyebrow {
   display: inline-block;
-  color: var(--purple-dark);
+  color: #ffe0a8;
   font-size: 12px;
   font-weight: 900;
   letter-spacing: 1.1px;
@@ -186,13 +193,13 @@ main {
 }
 
 .hero h1 span {
-  color: var(--purple);
+  color: #ffe0a8;
 }
 
 .hero p {
   max-width: 510px;
   margin: 0;
-  color: #686681;
+  color: rgba(255, 255, 255, 0.92);
   font-size: 16px;
   font-weight: 600;
 }
@@ -218,6 +225,7 @@ main {
 }
 
 .hero-illustration {
+  display: none;
   position: absolute;
   width: 310px;
   height: 280px;
@@ -770,6 +778,7 @@ main {
 
   .hero-text {
     max-width: 100%;
+    margin-left: 0;
   }
 
   .hero h1 {
@@ -861,5 +870,253 @@ main {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* =========================================================
+   8. Переключение светлой и тёмной темы
+   Тема задаётся атрибутом data-theme на элементе <html>.
+   Все карточки и содержимое каталога остаются прежними.
+   ========================================================= */
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+  --cream: #fffdf7;
+  --cream-deep: #fff7e9;
+  --ink: #30304f;
+  --muted: #77758e;
+  --purple: #7770b8;
+  --purple-dark: #625ba4;
+  --lavender: #eeebff;
+  --orange: #f3a64a;
+  --orange-dark: #df8d31;
+  --white: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #fff4df;
+  --border-soft: rgba(119, 112, 184, 0.13);
+  --shadow: 0 12px 32px rgba(65, 55, 105, 0.09);
+  --shadow-hover: 0 18px 38px rgba(65, 55, 105, 0.15);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --cream: #171827;
+  --cream-deep: #202137;
+  --ink: #f0efff;
+  --muted: #aaa8c2;
+  --purple: #aaa1f0;
+  --purple-dark: #c1baff;
+  --lavender: #35324f;
+  --orange: #e9a34d;
+  --orange-dark: #d98e36;
+  --white: #25263a;
+  --surface: #25263a;
+  --surface-soft: #302b3b;
+  --border-soft: rgba(190, 180, 255, 0.16);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  --shadow-hover: 0 18px 38px rgba(0, 0, 0, 0.34);
+}
+
+html[data-theme="dark"] body {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .site-header {
+  background: rgba(25, 26, 42, 0.92);
+  border-bottom-color: var(--border-soft);
+}
+
+html[data-theme="dark"] .brand-icon {
+  background: #35324f;
+  box-shadow: inset 0 0 0 1px rgba(190, 180, 255, 0.12);
+}
+
+html[data-theme="dark"] .header-note,
+html[data-theme="dark"] .eyebrow {
+  color: var(--purple-dark);
+}
+
+html[data-theme="dark"] .hero {
+  background-image:
+    linear-gradient(90deg, rgba(5, 14, 30, 0.18) 0%, rgba(5, 14, 30, 0.32) 37%, rgba(5, 14, 30, 0.84) 56%, rgba(5, 14, 30, 0.91) 100%),
+    url("/ris/girl-reading.webp");
+}
+
+html[data-theme="dark"] .hero h1,
+html[data-theme="dark"] .hero h1 span,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .tale-title,
+html[data-theme="dark"] .goodnight-note h2 {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .hero p,
+html[data-theme="dark"] .goodnight-note p {
+  color: #c0bdd2;
+}
+
+html[data-theme="dark"] .hero-link,
+html[data-theme="dark"] .listen-button {
+  color: #352718;
+}
+
+html[data-theme="dark"] .tale-card {
+  background: var(--surface);
+  border-color: transparent;
+}
+
+html[data-theme="dark"] .tale-card.is-active {
+  border-color: #9288dc;
+  box-shadow: 0 0 0 4px rgba(170, 161, 240, 0.15), var(--shadow);
+}
+
+html[data-theme="dark"] .tale-cover-button {
+  background: #34334d;
+}
+
+html[data-theme="dark"] .tale-card.is-playing .listen-button {
+  background: #403b61;
+  color: #e2ddff;
+}
+
+html[data-theme="dark"] .goodnight-note {
+  background: #302b3b;
+}
+
+html[data-theme="dark"] .goodnight-icon {
+  background: #51402f;
+}
+
+html[data-theme="dark"] .audio-player {
+  background: rgba(34, 35, 53, 0.97);
+  border-top-color: var(--border-soft);
+  box-shadow: 0 -10px 35px rgba(0, 0, 0, 0.32);
+}
+
+html[data-theme="dark"] .player-track-info strong {
+  color: var(--ink);
+}
+
+html[data-theme="dark"] .player-cover {
+  background: #35324f;
+}
+
+html[data-theme="dark"] .player-close {
+  color: #aaa8c2;
+}
+
+html[data-theme="dark"] .player-close:hover {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .decoration-one {
+  background: rgba(82, 72, 132, 0.16);
+}
+
+html[data-theme="dark"] .decoration-two {
+  background: rgba(153, 104, 51, 0.12);
+}
+
+/* Кнопка темы в правом верхнем углу */
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.call-grandpa-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: #e99b45;
+  color: #382719;
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(180, 111, 42, 0.2);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.call-grandpa-button:hover {
+  transform: translateY(-2px);
+  background: #ffc16f;
+}
+
+.call-grandpa-button:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(50, 45, 80, 0.06);
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--purple);
+}
+
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+  font-size: 17px;
+  line-height: 1;
+}
+
+html[data-theme="dark"] .theme-toggle {
+  background: #303149;
+  border-color: rgba(190, 180, 255, 0.2);
+  color: #f0efff;
+}
+
+/* На узких экранах оставляем компактную кнопку с одной иконкой */
+@media (max-width: 760px) {
+  .header-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .call-grandpa-button {
+    min-height: 40px;
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .theme-toggle {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+
+  .theme-toggle-label {
+    display: none;
   }
 }
