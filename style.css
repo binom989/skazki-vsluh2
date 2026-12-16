@@ -160,7 +160,7 @@ main {
   overflow: hidden;
   border-radius: 32px;
   background-image:
-    linear-gradient(90deg, rgba(8, 29, 52, 0.04) 0%, rgba(8, 29, 52, 0.12) 37%, rgba(8, 25, 48, 0.78) 56%, rgba(8, 25, 48, 0.86) 100%),
+    linear-gradient(90deg, rgba(8, 29, 52, 0.02) 0%, rgba(8, 29, 52, 0.06) 37%, rgba(8, 25, 48, 0.39) 56%, rgba(8, 25, 48, 0.43) 100%),
     url("/ris/girl-reading.webp");
   background-size: cover;
   background-position: center 48%;
@@ -940,7 +940,7 @@ html[data-theme="dark"] .eyebrow {
 
 html[data-theme="dark"] .hero {
   background-image:
-    linear-gradient(90deg, rgba(5, 14, 30, 0.18) 0%, rgba(5, 14, 30, 0.32) 37%, rgba(5, 14, 30, 0.84) 56%, rgba(5, 14, 30, 0.91) 100%),
+    linear-gradient(90deg, rgba(5, 14, 30, 0.09) 0%, rgba(5, 14, 30, 0.16) 37%, rgba(5, 14, 30, 0.42) 56%, rgba(5, 14, 30, 0.455) 100%),
     url("/ris/girl-reading.webp");
 }
 
