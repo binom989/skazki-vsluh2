@@ -116,7 +116,7 @@ const tales = [
     title: "Золушка",
     duration: "читает дедушка Ваня",
     coverUrl: "/ris/золушка.png",
-    audioUrl: "/audio/золушка.mp3"
+    audioUrl: "/audio/Золушка.mp3"
   },
   {
     id: 17,
