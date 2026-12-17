@@ -38,7 +38,7 @@ const tales = [
     id: 5,
     title: "Заюшкина избушка",
     duration: "читает дедушка Ваня",
-    coverUrl: "/ris/заюшкина избушка.png",
+    coverUrl: "/ris/Заюшкина избушка.png",
     audioUrl: "/audio/Заюшкина избушка.m4a"
   },
   {
