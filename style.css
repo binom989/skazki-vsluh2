@@ -1120,3 +1120,84 @@ html[data-theme="dark"] .theme-toggle {
     display: none;
   }
 }
+
+
+/* =========================================================
+   Атмосферная секция со сказочным замком под каталогом
+   ========================================================= */
+.fairytale-feature {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(280px, 35vw, 390px);
+  margin: 0 0 58px;
+  padding: clamp(26px, 5vw, 58px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 30px;
+  background-color: #c6e2f3;
+  background-image: linear-gradient(90deg, rgba(235,247,255,.94) 0%, rgba(235,247,255,.88) 34%, rgba(235,247,255,.48) 53%, rgba(235,247,255,0) 73%), url("/ris/fairytale-banner.png");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 18px 45px rgba(65, 105, 145, .15);
+}
+.fairytale-feature-content {
+  position: relative;
+  z-index: 1;
+  width: min(48%, 510px);
+  padding: 24px 28px;
+  border: 1px solid rgba(255,255,255,.62);
+  border-radius: 22px;
+  background: rgba(255,255,255,.58);
+  box-shadow: 0 8px 28px rgba(63, 102, 139, .08);
+  backdrop-filter: blur(5px);
+}
+.fairytale-feature-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #557c9e;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+.fairytale-feature h2 {
+  margin: 0 0 9px;
+  color: #294a69;
+  font-size: clamp(22px, 2.7vw, 32px);
+  line-height: 1.16;
+  font-weight: 900;
+}
+.fairytale-feature p {
+  margin: 0;
+  color: #496b87;
+  font-size: clamp(14px, 1.4vw, 16px);
+  line-height: 1.65;
+  font-weight: 700;
+}
+html[data-theme="dark"] .fairytale-feature {
+  border-color: rgba(174,190,224,.18);
+  background-color: #263b57;
+  background-image: linear-gradient(90deg, rgba(24,34,57,.94) 0%, rgba(24,34,57,.87) 34%, rgba(24,34,57,.48) 55%, rgba(24,34,57,.04) 76%), url("/ris/fairytale-banner.png");
+  box-shadow: 0 18px 45px rgba(0,0,0,.24);
+}
+html[data-theme="dark"] .fairytale-feature-content {
+  border-color: rgba(210,222,255,.15);
+  background: rgba(30,39,63,.68);
+}
+html[data-theme="dark"] .fairytale-feature-eyebrow { color: #c6d8f2; }
+html[data-theme="dark"] .fairytale-feature h2 { color: #f1f5ff; }
+html[data-theme="dark"] .fairytale-feature p { color: #d1dced; }
+@media (max-width: 700px) {
+  .fairytale-feature {
+    min-height: 360px;
+    align-items: flex-start;
+    padding: 20px;
+    background-position: 62% center;
+    background-image: linear-gradient(180deg, rgba(235,247,255,.94) 0%, rgba(235,247,255,.84) 42%, rgba(235,247,255,.12) 100%), url("/ris/fairytale-banner.png");
+  }
+  .fairytale-feature-content { width: 100%; padding: 18px; }
+  html[data-theme="dark"] .fairytale-feature {
+    background-image: linear-gradient(180deg, rgba(24,34,57,.94) 0%, rgba(24,34,57,.82) 42%, rgba(24,34,57,.16) 100%), url("/rus/fairytale-banner.png");
+  }
+}
